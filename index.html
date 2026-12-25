@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clara Watson</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #171717; font-family: Arial, Helvetica, sans-serif; }
+    .site-header { display: flex; align-items: center; gap: 2rem; padding: 1.5rem clamp(1rem, 4vw, 3rem); }
+    .identity { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1.5rem; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 600; white-space: nowrap; }
+    .pronouns { font-size: .7em; font-weight: 400; }
+    .roles { display: flex; gap: .8rem; margin: 0; font-size: .95rem; white-space: nowrap; }
+    nav { margin-left: auto; }
+    nav ul { display: flex; align-items: center; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+    nav a { display: inline-block; padding: .5rem 0; color: inherit; font-size: .95rem; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    nav li + li::before { content: "|"; margin-right: .75rem; color: #777; }
+    @media (max-width: 850px) {
+      .site-header { flex-wrap: wrap; gap: .75rem; }
+      nav { margin-left: 0; }
+    }
+    @media (max-width: 480px) {
+      .identity { gap: .4rem; flex-direction: column; }
+      nav ul { flex-wrap: wrap; gap: .45rem; }
+      nav li + li::before { margin-right: .45rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="identity">
+      <h1>Clara Watson <span class="pronouns">(she/her)</span></h1>
+      <p class="roles"><span>Actor</span><span>Singer</span><span>Dancer</span></p>
+    </div>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+</body>
+</html>
