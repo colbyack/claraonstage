@@ -16,7 +16,8 @@
   <meta property="og:image:alt" content="Headshot of Clara Watson">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script src="./site.js?v=1" defer></script>
 </head>
 <body>
   <header>
@@ -24,7 +25,10 @@
       <span><a class="home-link" href="./index.html">Clara Watson</a> <span class="pronouns">(she/her)</span></span>
       <span class="roles">Actor / Singer / Dancer</span>
     </div>
-    <nav aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="site-navigation" aria-label="Main navigation">
       <a href="./index.html" aria-current="page">Home</a>
       <a href="./resume.html">Resume</a>
       <a href="./photos.html">Photos</a>
@@ -44,7 +48,7 @@
       <section class="attributes" aria-labelledby="attributes-title">
         <h2 id="attributes-title">Personal Attributes</h2>
         <dl>
-          <div><dt>Age:</dt> <dd>14</dd></div>
+          <div><dt>Age:</dt> <dd data-age>14</dd></div>
           <div><dt>Height:</dt> <dd>4'10"</dd></div>
           <div><dt>Hair Color:</dt> <dd>Brunette</dd></div>
           <div><dt>Eye Color:</dt> <dd>Brown</dd></div>
