@@ -189,7 +189,8 @@ footer h2 { margin-bottom: 12px; }
   .resume-layout .resume-sidebar { display: grid; grid-template-columns: minmax(0, 33%) minmax(0, 1fr); gap: 16px; align-items: start; }
   .resume-layout .resume-sidebar .headshot { width: 100%; max-width: 160px; }
   .attributes h2 { font-size: 17px; margin-bottom: 7px; }
-  .home-layout .attributes dl, .resume-sidebar .attributes dl { grid-template-columns: 1fr; gap: 2px; font-size: 13px; line-height: 1.4; }
+  .home-layout .attributes, .resume-sidebar .attributes { align-self: stretch; display: flex; flex-direction: column; }
+  .home-layout .attributes dl, .resume-sidebar .attributes dl { flex: 1; align-content: space-between; grid-template-columns: 1fr; gap: 2px; font-size: 13px; line-height: 1.4; }
   .attributes dl > div { min-width: 0; overflow-wrap: break-word; }
   .see-more, .upcoming-link { margin-top: 8px; }
 
@@ -210,9 +211,9 @@ footer h2 { margin-bottom: 12px; }
   .skills li ul { list-style-type: circle; margin-top: 2px; padding-left: 15px; }
   .skills li ul li + li { margin-top: 1px; }
 
-  .albums { flex-direction: column; align-items: flex-start; gap: var(--content-gap); }
-  .albums .album, .albums .performance-album { flex: none; width: 100%; max-width: 520px; }
-  .albums .album:not(.performance-album) { max-width: min(66%, 320px); }
+  .albums { --album-cover-height: 190px; --album-cover-height: clamp(110px, calc((100svh - 185px) / 2), 205px); flex-direction: column; align-items: flex-start; gap: 16px; }
+  .albums .album { flex: none; width: min(100%, calc(var(--album-cover-height) * .6665)); max-width: none; }
+  .albums .performance-album { width: min(100%, calc(var(--album-cover-height) * 1.5)); }
   .album span { font-size: 16px; padding-bottom: 7px; }
   .albums .album img { flex: none; width: 100%; height: auto; }
   .performance-gallery { row-gap: 12px; }
