@@ -205,16 +205,16 @@ footer h2 { margin-bottom: 12px; }
   .stage-experience tbody td:last-child { grid-column: 2; grid-row: 1 / span 2; text-align: right; white-space: normal; font-size: 12px; line-height: 1.4; }
   .stage-experience td:last-child .director { display: block; margin-top: 2px; }
   .stage-experience[aria-labelledby="training-title"] td:nth-child(2) .director { margin-top: 2px; }
-  .skills ul { list-style: none; padding-left: 0; line-height: 1.4; }
+  .skills ul { list-style-type: disc; padding-left: 17px; line-height: 1.4; }
   .skills li + li { margin-top: 4px; }
-  .skills li ul { list-style: none; margin-top: 2px; padding-left: 12px; }
+  .skills li ul { list-style-type: circle; margin-top: 2px; padding-left: 15px; }
   .skills li ul li + li { margin-top: 1px; }
 
-  .albums { gap: 12px; align-items: stretch; }
-  .albums .album { flex: 4; width: auto; max-width: none; }
-  .albums .performance-album { flex: 7; }
-  .album span { font-size: 15px; padding-bottom: 7px; }
-  .albums .album img { flex: 1 1 0; width: 100%; height: 0; min-height: clamp(110px, 35vw, 220px); object-fit: cover; }
+  .albums { flex-direction: column; align-items: flex-start; gap: var(--content-gap); }
+  .albums .album, .albums .performance-album { flex: none; width: 100%; max-width: 520px; }
+  .albums .album:not(.performance-album) { max-width: min(66%, 320px); }
+  .album span { font-size: 16px; padding-bottom: 7px; }
+  .albums .album img { flex: none; width: 100%; height: auto; }
   .performance-gallery { row-gap: 12px; }
   .gallery { column-gap: 10px; }
   .back-link { width: 36px; min-width: 36px; }
