@@ -197,16 +197,14 @@ footer h2 { margin-bottom: 12px; }
   .stage-experience .experience-scroll { overflow: visible; }
   .stage-experience table { display: block; min-width: 0; }
   .stage-experience thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .stage-experience tbody { display: grid; gap: 11px; }
-  .stage-experience tbody tr { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: baseline; }
-  .stage-experience tbody td { display: block; width: auto; padding: 0; overflow-wrap: break-word; }
-  .stage-experience tbody td:first-child { font-weight: 600; }
-  .stage-experience tbody td:nth-child(2) { text-align: right; }
-  .stage-experience tbody td:last-child { grid-column: 1 / -1; text-align: left; white-space: normal; font-size: 12px; line-height: 1.4; }
-  .stage-experience td:last-child .director { display: inline; margin: 0; }
-  .stage-experience td:last-child .director::before { content: ', '; }
-  .stage-experience[aria-labelledby="training-title"] tbody tr:nth-child(3) td:nth-child(2) { grid-column: 1 / -1; text-align: left; font-size: 13px; }
-  .stage-experience[aria-labelledby="training-title"] td:nth-child(2) .director { margin-top: 1px; }
+  .stage-experience tbody { display: grid; gap: 12px; }
+  .stage-experience tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: min-content 1fr; gap: 2px 14px; align-items: start; }
+  .stage-experience tbody td { display: block; width: auto; min-width: 0; padding: 0; overflow-wrap: break-word; }
+  .stage-experience tbody td:first-child { grid-column: 1; grid-row: 1; font-weight: 600; }
+  .stage-experience tbody td:nth-child(2) { grid-column: 1; grid-row: 2; text-align: left; font-size: 13px; line-height: 1.4; }
+  .stage-experience tbody td:last-child { grid-column: 2; grid-row: 1 / span 2; text-align: right; white-space: normal; font-size: 12px; line-height: 1.4; }
+  .stage-experience td:last-child .director { display: block; margin-top: 2px; }
+  .stage-experience[aria-labelledby="training-title"] td:nth-child(2) .director { margin-top: 2px; }
   .skills ul { list-style: none; padding-left: 0; line-height: 1.4; }
   .skills li + li { margin-top: 4px; }
   .skills li ul { list-style: none; margin-top: 2px; padding-left: 12px; }
