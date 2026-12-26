@@ -81,7 +81,10 @@ nav a[aria-current] { text-decoration: underline; }
 .stage-experience .director { display: block; margin-top: 3px; }
 .stage-experience tbody tr:last-child td { padding-bottom: 0; }
 
-.resume-layout { grid-template-columns: min(210px, 30%) minmax(0, 1fr); gap: 20px 32px; }
+.resume-layout { grid-template-columns: min(210px, 30%) minmax(0, 1fr); grid-template-areas: 'profile details' 'skills details'; grid-template-rows: max-content 1fr; gap: var(--content-gap) 32px; }
+.resume-layout .resume-sidebar { grid-area: profile; }
+.resume-layout .details { grid-area: details; }
+.resume-layout .skills { grid-area: skills; align-self: start; }
 .resume-layout .headshot { width: 100%; max-width: 210px; }
 .resume-sidebar .attributes dl { grid-template-columns: 1fr; gap: 8px; }
 .skills ul { margin: 0; padding-left: 18px; line-height: 1.4; }
@@ -103,7 +106,7 @@ nav a[aria-current] { text-decoration: underline; }
 .gallery-heading h1 { margin: 0; }
 .back-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; min-width: 36px; min-height: 44px; line-height: 1; }
 .back-link:hover { text-decoration: none; opacity: .75; }
-.link-arrow { font-family: inherit; font-size: 1em; font-weight: 600; line-height: 1; }
+.link-arrow { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex: none; }
 .back-link .link-arrow { display: block; }
 
 #photo-viewer { padding: 0; border: 0; background: transparent; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: visible; }
@@ -156,56 +159,65 @@ footer h2 { margin-bottom: 12px; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 700px) {
-  :root { --content-gap: 24px; }
-  body { min-height: 100vh; min-height: 100svh; }
-  header, main { padding-inline: 16px; }
-  footer { width: calc(100% - 32px); margin-bottom: 24px; }
-  header { align-items: stretch; padding-block: 20px; gap: 12px; white-space: normal; }
-  .identity { flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
-  .home-link { font-size: 30px; }
+  :root { --content-gap: 24px; --heading-gap: 9px; }
+  body { min-height: 100vh; min-height: 100svh; font-size: 15px; }
+  header, main { padding-inline: 20px; }
+  footer { width: calc(100% - 40px); margin-bottom: 24px; }
+  header { align-items: stretch; padding-block: 16px 10px; gap: 5px; white-space: normal; }
+  .identity { flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+  .home-link { font-size: 27px; }
+  .pronouns, .roles { font-size: 13px; }
   .roles { text-align: left; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; width: 100%; }
-  nav a { min-height: 44px; padding: 0; font-size: 15px; display: flex; align-items: center; white-space: nowrap; }
-  .home-layout, .resume-layout, .shows-page { gap: var(--content-gap); }
-  .home-layout .headshot { width: min(100%, 320px); }
-  .resume-layout { grid-template-columns: minmax(0, 1fr); }
-  .resume-layout .resume-sidebar { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr); column-gap: 16px; align-items: start; }
-  .resume-layout .resume-sidebar .headshot { width: 100%; max-width: none; }
-  .resume-sidebar .skills { grid-column: 1 / -1; }
-  .resume-sidebar .attributes dl { gap: 5px; }
+  nav { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+  nav a { min-height: 44px; padding: 0; font-size: 13px; display: flex; align-items: center; white-space: nowrap; }
+  .home-layout, .shows-page { gap: var(--content-gap); }
+  .home-layout .headshot { width: min(100%, 280px); justify-self: center; }
+  .resume-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'profile' 'details' 'skills'; grid-template-rows: auto; gap: var(--content-gap); }
+  .resume-layout .resume-sidebar { display: grid; grid-template-columns: minmax(0, 28%) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .resume-layout .resume-sidebar .headshot { width: 100%; max-width: 140px; }
+  .resume-sidebar .attributes h2 { font-size: 18px; }
+  .resume-sidebar .attributes dl { gap: 3px; font-size: 14px; line-height: 1.4; }
   .attributes dl { gap: 8px 14px; }
   .attributes dl > div { min-width: 0; overflow-wrap: break-word; }
 
-  /* Keep the table's accessible column headers, but show one readable entry at a time. */
+  /* Present readable, compact entries while retaining accessible table headers. */
   .stage-experience .experience-scroll { overflow: visible; }
   .stage-experience table { display: block; min-width: 0; }
   .stage-experience thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .stage-experience tbody { display: grid; gap: 18px; }
-  .stage-experience tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .stage-experience tbody { display: grid; gap: 16px; }
+  .stage-experience tbody tr { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3px 10px; align-items: baseline; }
   .stage-experience tbody td { display: block; width: auto; padding: 0; overflow-wrap: break-word; }
   .stage-experience tbody td:first-child { font-weight: 600; }
-  .stage-experience tbody td:last-child { text-align: left; white-space: normal; }
-  .stage-experience .director { margin-top: 2px; }
+  .stage-experience tbody td:nth-child(2) { text-align: right; }
+  .stage-experience tbody td:last-child { grid-column: 1 / -1; text-align: left; white-space: normal; font-size: 13px; }
+  .stage-experience td:last-child .director { display: inline; }
+  .stage-experience td:last-child .director::before { content: ' · '; }
+  .skills li + li { margin-top: 5px; }
+  .skills li ul { margin-top: 4px; }
+  .skills li ul li + li { margin-top: 3px; }
 
   .albums { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .albums .album { flex: auto; width: min(100%, 360px); }
+  .albums .album { flex: auto; width: 100%; max-width: 360px; }
   .albums .album img { flex-grow: 0; }
   .performance-gallery { row-gap: 12px; }
-  .back-link { width: 44px; min-width: 44px; }
+  .back-link { width: 36px; min-width: 36px; }
   #photo-viewer, #photo-viewer img { max-height: calc(100dvh - 32px); }
   .contact-page-body { min-height: 100vh; min-height: 100svh; }
-  .contact-page { align-items: center; padding: 24px 16px 48px; }
+  .contact-page { align-items: center; padding: 24px 20px 48px; }
 }
 @media screen and (max-width: 540px) {
   .contact-columns, .contact-card .contact-columns { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; }
-  nav a:nth-child(4) { grid-column: span 2; }
-  .resume-layout .resume-sidebar { grid-template-columns: minmax(0, 115px) minmax(0, 1fr); }
 }
 @media screen and (max-width: 350px) {
-  .resume-layout .resume-sidebar { grid-template-columns: minmax(0, 95px) minmax(0, 1fr); gap: 24px 12px; }
-  .resume-sidebar .attributes h2 { font-size: 18px; }
+  header, main { padding-inline: 14px; }
+  footer { width: calc(100% - 28px); }
+  nav { gap: 4px; }
+  nav a { font-size: 12px; }
+  .home-link { font-size: 25px; }
+  .resume-sidebar .attributes h2 { font-size: 17px; }
+  .resume-sidebar .attributes dl { font-size: 13px; }
   .contact-card { font-size: 16px; }
+  .contact-page { padding-inline: 14px; }
 }
 @media screen and (max-width: 420px) {
   .gallery { column-gap: 10px; }
@@ -222,7 +234,7 @@ footer h2 { margin-bottom: 12px; }
   .resume-page-body .identity { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; }
   .resume-page-body .home-link { font-size: 23pt; }
   .resume-page-body .pronouns, .resume-page-body .roles { font-size: 10pt; }
-  .resume-page-body main.resume-layout { grid-template-columns: 27% minmax(0, 1fr); gap: 12px; padding-bottom: 10px; }
+  .resume-page-body main.resume-layout { grid-template-columns: 27% minmax(0, 1fr); gap: 10px 12px; padding-bottom: 10px; }
   .resume-layout .resume-sidebar, .resume-layout .details { gap: 10px; }
   .resume-layout .headshot { width: 100%; max-width: 100%; }
   .resume-page-body section, .resume-page-body footer { break-inside: avoid; }
